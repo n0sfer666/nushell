@@ -7,8 +7,8 @@ $env.config = {
   edit_mode: vi
 }
 
-let local_env = ($nu.default-config-dir | path join 'env.local.nu')
-if ($local_env | path exists) { source $local_env }
+const local_env = (path self | path dirname | path join 'env.local.nu')
+source $local_env
 
 # pnpm
 $env.PNPM_HOME = "/Users/n0sfer/Library/pnpm"
